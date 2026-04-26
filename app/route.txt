@@ -1,0 +1,60 @@
+import { InferenceClient } from "@huggingface/inference";
+import { NextRequest, NextResponse } from "next/server";
+
+const hf = new InferenceClient(process.env.HF_TOKEN!);
+if (!process.env.HF_TOKEN) {
+  throw new Error("HF_TOKEN is not set in environment variables");
+}
+interface EmbedRequest {
+  text: string;
+}
+
+export async function POST(req: NextRequest) {
+  try {
+    const { text }: EmbedRequest = await req.json();
+
+    if (!text) {
+      return NextResponse.json({ error: "No text provided" }, { status: 400 });
+    }
+
+    const input = `passage: ${text}`;
+
+    const raw = await hf.featureExtraction({
+      model: "intfloat/e5-small-v2",
+      inputs: input,
+    });
+
+    // Normalize shape: some clients return 1D pooled vectors, others return token-level 2D.
+    const is2D = Array.isArray(raw) && Array.isArray((raw as any)[0]);
+    const tokens: number[][] = is2D ? (raw as number[][]) : [raw as number[]];
+
+    const dim = tokens[0]?.length ?? 0;
+    if (!dim) {
+      console.error("embed: empty embedding returned", { is2D });
+      return NextResponse.json({ error: "Empty embedding returned" }, { status: 500 });
+    }
+
+    const embedding = new Array(dim).fill(0);
+
+    for (const token of tokens) {
+      for (let i = 0; i < dim; i++) {
+        embedding[i] += token[i];
+      }
+    }
+
+    for (let i = 0; i < dim; i++) {
+      embedding[i] /= tokens.length;
+    }
+
+    console.log("embed: generated", {
+      dim,
+      tokens: tokens.length,
+      sample: embedding.slice(0, 6),
+    });
+
+    return NextResponse.json({ embedding });
+  } catch (err: any) {
+    console.error("embed error", err);
+    return NextResponse.json({ error: err.message || "Unknown error" }, { status: 500 });
+  }
+}

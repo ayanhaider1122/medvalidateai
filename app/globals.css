@@ -1,0 +1,388 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* MEDICAL THEME SYSTEM 
+  Primary: Clinical Teal (Representing health and hygiene)
+  Secondary: Professional Navy (Representing authority and trust)
+  Accent: Soft Cyan (Representing modern technology)
+*/
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Sidebar */
+  --color-sidebar: var(--sidebar-background);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Radius */
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+}
+
+/* ================= BASE (MEDICAL PALETTE) ================= */
+
+@layer base {
+  :root {
+    /* Sterile White Background with a hint of blue to prevent eye strain */
+    --background: 210 40% 98%;
+    --foreground: 222 47% 11%;
+    
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+    
+    /* Clinical Teal */
+    --primary: 174 100% 29%;
+    --primary-foreground: 0 0% 100%;
+    
+    /* Professional Navy */
+    --secondary: 215 25% 27%;
+    --secondary-foreground: 210 40% 98%;
+    
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    
+    --accent: 180 30% 96%;
+    --accent-foreground: 174 100% 29%;
+    
+    /* Emergency Red */
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 174 100% 29%;
+    
+    --radius: 0.5rem;
+
+    /* Medical Data Charts */
+    --chart-1: 174 100% 29%; /* Teal */
+    --chart-2: 215 25% 27%;  /* Navy */
+    --chart-3: 199 89% 48%;  /* Blue */
+    --chart-4: 162 59% 45%;  /* Sage Green */
+    --chart-5: 190 90% 40%;  /* Cyan */
+
+    /* Sidebar Variables */
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 222 47% 11%;
+    --sidebar-primary: 174 100% 29%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 180 30% 96%;
+    --sidebar-accent-foreground: 174 100% 29%;
+    --sidebar-border: 214.3 31.8% 91.4%;
+    --sidebar-ring: 174 100% 29%;
+  }
+
+  .dark {
+    --background: 222 47% 4%;
+    --foreground: 210 40% 98%;
+    
+    --card: 222 47% 6%;
+    --card-foreground: 210 40% 98%;
+    
+    --popover: 222 47% 4%;
+    --popover-foreground: 210 40% 98%;
+    
+    --primary: 174 100% 35%;
+    --primary-foreground: 0 0% 100%;
+    
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    
+    --accent: 174 100% 12%;
+    --accent-foreground: 174 100% 45%;
+    
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 174 100% 35%;
+
+    --sidebar-background: 222 47% 4%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 174 100% 35%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 174 100% 12%;
+    --sidebar-accent-foreground: 174 100% 45%;
+    --sidebar-border: 217.2 32.6% 17.5%;
+    --sidebar-ring: 174 100% 35%;
+  }
+}
+
+/* ================= GRADIENTS (MEDICAL TECH VIBE) ================= */
+.gradient-primary {
+  background: linear-gradient(135deg, hsl(174 100% 29%) 0%, hsl(190 90% 40%) 100%);
+}
+
+.gradient-secondary {
+  background: linear-gradient(135deg, hsl(215 25% 27%) 0%, hsl(222 47% 15%) 100%);
+}
+
+.gradient-hero {
+  background: linear-gradient(135deg, hsl(222 47% 11%) 0%, hsl(215 25% 20%) 50%, hsl(174 100% 20%) 100%);
+}
+
+.glass {
+  background: linear-gradient(135deg, rgba(255,255,255,0.7), rgba(255,255,255,0.4));
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.3);
+}
+
+/* ================= SHADOWS ================= */
+.shadow-glow {
+  box-shadow: 0 0 30px rgba(20, 184, 166, 0.2);
+}
+
+.shadow-card {
+  box-shadow: 0 10px 25px -5px rgba(0,0,0,0.05), 0 8px 10px -6px rgba(0,0,0,0.03);
+}
+
+/* ================= TEXT GRADIENTS ================= */
+.text-gradient {
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  background-image: linear-gradient(135deg, hsl(174 100% 29%) 0%, hsl(190 90% 40%) 100%);
+}
+
+.text-gradient-secondary {
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  background-image: linear-gradient(210deg, hsl(215 25% 27%) 0%, hsl(199 89% 48%) 100%);
+}
+
+/* ================= UTILITIES ================= */
+@layer utilities {
+  .section {
+    @apply py-16 md:py-20 lg:py-24;
+  }
+
+  .section-sm {
+    @apply py-12 md:py-16;
+  }
+
+  .section-lg {
+    @apply py-20 md:py-28 lg:py-32;
+  }
+
+  .card-hover {
+    @apply transition-all duration-300 hover:shadow-card hover:-translate-y-1 hover:border-primary/20 border border-transparent;
+  }
+}
+
+/* ================= ANIMATIONS ================= */
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-pulse-slow {
+  animation: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.6s ease-out forwards;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-out forwards;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.3s ease-out forwards;
+}
+
+/* ================= BUTTON ENHANCEMENTS ================= */
+.btn-gradient-primary {
+  background: linear-gradient(135deg, hsl(174 100% 29%) 0%, hsl(190 90% 40%) 100%);
+  color: white;
+  font-weight: 600;
+  box-shadow: 0 4px 14px 0 rgba(0, 148, 133, 0.3);
+  transition: all 0.3s ease;
+  border-radius: var(--radius);
+}
+
+.btn-gradient-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px 0 rgba(0, 148, 133, 0.4);
+  filter: brightness(1.1);
+}
+
+.btn-gradient-secondary {
+  background: linear-gradient(135deg, hsl(215 25% 27%) 0%, hsl(222 47% 15%) 100%);
+  color: white;
+  font-weight: 600;
+  box-shadow: 0 4px 14px 0 rgba(31, 41, 55, 0.2);
+  transition: all 0.3s ease;
+  border-radius: var(--radius);
+}
+
+.btn-gradient-secondary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px 0 rgba(31, 41, 55, 0.3);
+  filter: brightness(1.1);
+}
+
+/* ================= KEYFRAMES ================= */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.98); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* ================= SCROLLBAR ================= */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--muted));
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--primary) / 0.2);
+  border-radius: 10px;
+  border: 2px solid hsl(var(--muted));
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--primary) / 0.4);
+}
+
+/* ================= FOCUS ================= */
+*:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px hsl(var(--background)), 0 0 0 4px hsl(var(--ring));
+}
+
+/* ================= ICON COLORS ================= */
+.icon-primary { color: hsl(var(--primary)); }
+.icon-secondary { color: hsl(var(--secondary)); }
+.icon-success { color: #059669; }
+.icon-warning { color: #d97706; }
+.icon-info { color: #2563eb; }
+.icon-muted { color: hsl(var(--muted-foreground)); }
+
+/* ================= BADGE STYLES (Soft Medical Tones) ================= */
+.badge-pink {
+  background-color: hsl(330 100% 98%);
+  color: hsl(330 80% 45%);
+  border: 1px solid hsl(330 100% 94%);
+}
+
+.badge-blue {
+  background-color: hsl(210 100% 97%);
+  color: hsl(210 100% 40%);
+  border: 1px solid hsl(210 100% 93%);
+}
+
+.badge-green {
+  background-color: hsl(160 100% 97%);
+  color: hsl(160 80% 30%);
+  border: 1px solid hsl(160 100% 92%);
+}
+
+.badge-purple {
+  background-color: hsl(270 100% 98%);
+  color: hsl(270 70% 50%);
+  border: 1px solid hsl(270 100% 95%);
+}
+
+.badge-orange {
+  background-color: hsl(30 100% 97%);
+  color: hsl(30 90% 40%);
+  border: 1px solid hsl(30 100% 93%);
+}
+
+/* ================= HERO STYLES ================= */
+.hero-section {
+  position: relative;
+  min-height: 85vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background-color: hsl(var(--background));
+}
+
+.hero-bg-gradient {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at top right, hsl(174 100% 95%), transparent),
+              radial-gradient(circle at bottom left, hsl(210 40% 94%), transparent);
+}
+
+.hero-glow-primary {
+  position: absolute;
+  width: 25rem;
+  height: 25rem;
+  background: hsl(174 100% 29% / 0.1);
+  border-radius: 9999px;
+  filter: blur(80px);
+  animation: pulse 6s infinite;
+}
+
+.hero-glow-secondary {
+  position: absolute;
+  width: 30rem;
+  height: 30rem;
+  background: hsl(199 89% 48% / 0.1);
+  border-radius: 9999px;
+  filter: blur(80px);
+  animation: pulse 8s infinite reverse;
+}
